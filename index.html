@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VESPERA PROJECT — Where Stories Come Alive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Quicksand:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════════
+           CSS CUSTOM PROPERTIES & RESET
+        ═══════════════════════════════════════════════ */
+        :root {
+            --midnight: #0a0a1a;
+            --deep-purple: #1a1035;
+            --cosmic-violet: #2d1b69;
+            --mystic-plum: #4a2c7a;
+            --soft-lavender: #b8a9e8;
+            --blush-pink: #e8a0bf;
+            --rose-gold: #d4a0a0;
+            --starlight: #f0e6ff;
+            --golden-hour: #ffd700;
+            --celestial-blue: #7eb8da;
+            --ethereal-white: #f5f0ff;
+            --text-primary: #f0e6ff;
+            --text-secondary: #b8a9e8;
+            --glass-bg: rgba(26, 16, 53, 0.6);
+            --glass-border: rgba(184, 169, 232, 0.15);
+            --glow-purple: rgba(123, 78, 160, 0.4);
+            --glow-pink: rgba(232, 160, 191, 0.3);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--mystic-plum) var(--midnight);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--midnight);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--mystic-plum);
+            border-radius: 3px;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--midnight);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* ═══════════════════════════════════════════════
+           CURSOR GLOW EFFECT
+        ═══════════════════════════════════════════════ */
+        .cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            background: radial-gradient(circle, rgba(123,78,160,0.08) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s ease;
+        }
+
+        /* ═══════════════════════════════════════════════
+           PARTICLE CANVAS
+        ═══════════════════════════════════════════════ */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ═══════════════════════════════════════════════
+           NAVIGATION
+        ═══════════════════════════════════════════════ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 26, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0.8rem 3rem;
+        }
+
+        .nav-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, var(--soft-lavender), var(--blush-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .nav-logo::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--blush-pink), transparent);
+            opacity: 0.5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease;
+            padding: 0.3rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, var(--blush-pink), var(--soft-lavender));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.6rem 1.8rem !important;
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            background: rgba(45, 27, 105, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease !important;
+        }
+
+        .nav-cta:hover {
+            background: rgba(232, 160, 191, 0.15) !important;
+            border-color: var(--blush-pink) !important;
+            box-shadow: 0 0 25px var(--glow-pink);
+        }
+
+        /* Mobile menu */
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            width: 25px;
+            height: 1.5px;
+            background: var(--soft-lavender);
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ═══════════════════════════════════════════════
+           HERO SECTION
+        ═══════════════════════════════════════════════ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(45, 27, 105, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(232, 160, 191, 0.15) 0%, transparent 40%),
+                radial-gradient(ellipse at 50% 80%, rgba(126, 184, 218, 0.1) 0%, transparent 40%),
+                linear-gradient(180deg, var(--midnight) 0%, var(--deep-purple) 100%);
+            z-index: 0;
+        }
+
+        .hero-ambient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: floatOrb 8s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(123, 78, 160, 0.2);
+            top: 10%;
+            left: -5%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: rgba(232, 160, 191, 0.15);
+            top: 20%;
+            right: -3%;
+            animation-delay: -3s;
+        }
+
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            background: rgba(126, 184, 218, 0.12);
+            bottom: 10%;
+            left: 30%;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -20px) scale(1.05); }
+            66% { transform: translate(-20px, 15px) scale(0.95); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--soft-lavender);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s 0.3s forwards;
+        }
+
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--blush-pink);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 7vw, 5.5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s 0.5s forwards;
+        }
+
+        .hero-title .line-1 {
+            display: block;
+            background: linear-gradient(135deg, var(--ethereal-white) 0%, var(--soft-lavender) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-title .line-2 {
+            display: block;
+            font-size: 0.55em;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-style: italic;
+            background: linear-gradient(135deg, var(--blush-pink), var(--celestial-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 0.3rem;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            font-weight: 300;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 2rem auto 3rem;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s 0.7s forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s 0.9s forwards;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--cosmic-violet), var(--mystic-plum));
+            border: 1px solid rgba(184, 169, 232, 0.3);
+            border-radius: 50px;
+            color: var(--ethereal-white);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--blush-pink), var(--cosmic-violet));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(123, 78, 160, 0.4);
+        }
+
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            color: var(--soft-lavender);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(184, 169, 232, 0.08);
+            border-color: var(--soft-lavender);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(184, 169, 232, 0.15);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeUp 1s 1.5s forwards;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(180deg, var(--soft-lavender), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(0.5); opacity: 0.3; }
+        }
+
+        /* ═══════════════════════════════════════════════
+           SECTION COMMONS
+        ═══════════════════════════════════════════════ */
+        section {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--blush-pink);
+            margin-bottom: 1rem;
+        }
+
+        .section-label .line {
+            width: 30px;
+            height: 1px;
+            background: var(--blush-pink);
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--ethereal-white), var(--soft-lavender));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-desc {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 550px;
+            line-height: 1.8;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ═══════════════════════════════════════════════
+           ABOUT / STORY SECTION
+        ═══════════════════════════════════════════════ */
+        .about {
+            padding: 8rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-inner {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .vn-preview {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            aspect-ratio: 16/10;
+            cursor: pointer;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .vn-preview:hover {
+            transform: scale(1.02) translateY(-5px);
+            box-shadow: 0 20px 60px rgba(123, 78, 160, 0.3);
+        }
+
+        .vn-scene {
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(180deg, rgba(10,10,26,0) 40%, rgba(10,10,26,0.8) 100%),
+                linear-gradient(135deg, var(--deep-purple), var(--cosmic-violet), #1a1045);
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .vn-scene-stars {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .vn-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .vn-moon {
+            position: absolute;
+            top: 15%;
+            right: 20%;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, var(--ethereal-white), var(--soft-lavender));
+            box-shadow: 0 0 40px rgba(240, 230, 255, 0.3), 0 0 80px rgba(184, 169, 232, 0.15);
+        }
+
+        .vn-silhouette {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 180px;
+            background: linear-gradient(180deg, transparent, rgba(10,10,26,0.9));
+            clip-path: polygon(30% 100%, 50% 20%, 70% 100%);
+            opacity: 0.3;
+        }
+
+        .vn-dialogue-box {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(10, 10, 26, 0.95));
+        }
+
+        .vn-char-name {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            color: var(--blush-pink);
+            letter-spacing: 2px;
+            margin-bottom: 0.4rem;
+        }
+
+        .vn-dialogue-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--ethereal-white);
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .vn-dialogue-text .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: var(--blush-pink);
+            margin-left: 2px;
+            animation: blink 1s step-end infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .vn-preview-glow {
+            position: absolute;
+            inset: -2px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, var(--glow-purple), transparent, var(--glow-pink));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .vn-preview:hover .vn-preview-glow {
+            opacity: 1;
+        }
+
+        .floating-tag {
+            position: absolute;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            font-size: 0.75rem;
+            color: var(--soft-lavender);
+            letter-spacing: 1px;
+            animation: floatTag 4s ease-in-out infinite;
+        }
+
+        .tag-1 {
+            top: -15px;
+            right: -10px;
+            animation-delay: 0s;
+        }
+
+        .tag-2 {
+            bottom: -15px;
+            left: -10px;
+            animation-delay: -2s;
+        }
+
+        @keyframes floatTag {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .about-text .section-desc {
+            margin-bottom: 2rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .stat-item:hover {
+            border-color: var(--soft-lavender);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(123, 78, 160, 0.2);
+        }
+
+        .stat-number {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--blush-pink), var(--soft-lavender));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-top: 0.3rem;
+        }
+
+        /* ═══════════════════════════════════════════════
+           FEATURES SECTION
+        ═══════════════════════════════════════════════ */
+        .features {
+            padding: 8rem 3rem;
+            background: linear-gradient(180deg, var(--midnight) 0%, rgba(26, 16, 53, 0.3) 50%, var(--midnight) 100%);
+        }
+
+        .features-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 5rem;
+        }
+
+        .features-header .section-desc {
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blush-pink), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(184, 169, 232, 0.3);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(123, 78, 160, 0.2);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .feature-icon.icon-1 {
+            background: linear-gradient(135deg, rgba(232, 160, 191, 0.15), rgba(232, 160, 191, 0.05));
+            border: 1px solid rgba(232, 160, 191, 0.2);
+        }
+        .feature-icon.icon-2 {
+            background: linear-gradient(135deg, rgba(126, 184, 218, 0.15), rgba(126, 184, 218, 0.05));
+            border: 1px solid rgba(126, 184, 218, 0.2);
+        }
+        .feature-icon.icon-3 {
+            background: linear-gradient(135deg, rgba(184, 169, 232, 0.15), rgba(184, 169, 232, 0.05));
+            border: 1px solid rgba(184, 169, 232, 0.2);
+        }
+        .feature-icon.icon-4 {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.05));
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        .feature-icon.icon-5 {
+            background: linear-gradient(135deg, rgba(160, 232, 200, 0.15), rgba(160, 232, 200, 0.05));
+            border: 1px solid rgba(160, 232, 200, 0.2);
+        }
+        .feature-icon.icon-6 {
+            background: linear-gradient(135deg, rgba(212, 160, 160, 0.15), rgba(212, 160, 160, 0.05));
+            border: 1px solid rgba(212, 160, 160, 0.2);
+        }
+
+        .feature-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+            color: var(--ethereal-white);
+        }
+
+        .feature-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ═══════════════════════════════════════════════
+           CHARACTERS SECTION
+        ═══════════════════════════════════════════════ */
+        .characters {
+            padding: 8rem 3rem;
+        }
+
+        .characters-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 5rem;
+        }
+
+        .characters-header .section-desc {
+            margin: 0 auto;
+        }
+
+        .characters-carousel {
+            display: flex;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow-x: auto;
+            padding: 2rem 1rem;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .characters-carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .character-card {
+            min-width: 280px;
+            flex-shrink: 0;
+            scroll-snap-align: center;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .character-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(184, 169, 232, 0.4);
+            box-shadow: 0 20px 60px rgba(123, 78, 160, 0.3);
+        }
+
+        .character-image {
+            width: 100%;
+            height: 320px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .character-image-bg {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s ease;
+        }
+
+        .character-card:hover .character-image-bg {
+            transform: scale(1.05);
+        }
+
+        .char-bg-1 {
+            background: linear-gradient(135deg, #2d1b69, #4a2c7a, #6b3fa0);
+        }
+        .char-bg-2 {
+            background: linear-gradient(135deg, #1b3d69, #2c5a7a, #3f7aa0);
+        }
+        .char-bg-3 {
+            background: linear-gradient(135deg, #69201b, #7a3c2c, #a0563f);
+        }
+        .char-bg-4 {
+            background: linear-gradient(135deg, #1b6945, #2c7a5a, #3fa07a);
+        }
+
+        .character-avatar {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-placeholder {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        .character-info {
+            padding: 1.5rem 2rem 2rem;
+        }
+
+        .character-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+
+        .character-role {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--blush-pink);
+            margin-bottom: 0.8rem;
+        }
+
+        .character-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .carousel-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            color: var(--soft-lavender);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover {
+            border-color: var(--soft-lavender);
+            background: rgba(184, 169, 232, 0.1);
+            transform: scale(1.1);
+        }
+
+        /* ═══════════════════════════════════════════════
+           ROUTES / STORIES SECTION
+        ═══════════════════════════════════════════════ */
+        .routes {
+            padding: 8rem 3rem;
+            background: linear-gradient(180deg, var(--midnight), rgba(26, 16, 53, 0.4), var(--midnight));
+        }
+
+        .routes-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .routes-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 5rem;
+        }
+
+        .routes-header .section-desc {
+            margin: 0 auto;
+        }
+
+        .routes-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .route-item {
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .route-item:hover, .route-item.active {
+            border-color: rgba(184, 169, 232, 0.3);
+        }
+
+        .route-header {
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .route-header:hover {
+            background: rgba(184, 169, 232, 0.03);
+        }
+
+        .route-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .route-number {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--blush-pink), var(--soft-lavender));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            min-width: 40px;
+        }
+
+        .route-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .route-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.2rem;
+        }
+
+        .route-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: var(--soft-lavender);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .route-item.active .route-toggle {
+            transform: rotate(45deg);
+            border-color: var(--blush-pink);
+            color: var(--blush-pink);
+        }
+
+        .route-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .route-item.active .route-content {
+            max-height: 300px;
+        }
+
+        .route-content-inner {
+            padding: 0 2rem 2rem;
+            padding-left: calc(2rem + 40px + 1.5rem);
+        }
+
+        .route-desc {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .route-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .route-tag {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid;
+        }
+
+        .route-tag.romance {
+            border-color: rgba(232, 160, 191, 0.3);
+            color: var(--blush-pink);
+            background: rgba(232, 160, 191, 0.08);
+        }
+        .route-tag.mystery {
+            border-color: rgba(126, 184, 218, 0.3);
+            color: var(--celestial-blue);
+            background: rgba(126, 184, 218, 0.08);
+        }
+        .route-tag.drama {
+            border-color: rgba(255, 215, 0, 0.3);
+            color: var(--golden-hour);
+            background: rgba(255, 215, 0, 0.08);
+        }
+        .route-tag.fantasy {
+            border-color: rgba(184, 169, 232, 0.3);
+            color: var(--soft-lavender);
+            background: rgba(184, 169, 232, 0.08);
+        }
+
+        /* ═══════════════════════════════════════════════
+           TESTIMONIALS SECTION
+        ═══════════════════════════════════════════════ */
+        .testimonials {
+            padding: 8rem 3rem;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 5rem;
+        }
+
+        .testimonials-header .section-desc {
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--blush-pink), transparent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0.3;
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(184, 169, 232, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .testimonial-stars {
+            display: flex;
+            gap: 0.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--golden-hour);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .ta-1 { background: linear-gradient(135deg, rgba(232,160,191,0.2), rgba(184,169,232,0.2)); }
+        .ta-2 { background: linear-gradient(135deg, rgba(126,184,218,0.2), rgba(184,169,232,0.2)); }
+        .ta-3 { background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(232,160,191,0.2)); }
+
+        .testimonial-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-handle {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* ═══════════════════════════════════════════════
+           NEWSLETTER / CTA SECTION
+        ═══════════════════════════════════════════════ */
+        .cta-section {
+            padding: 8rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 30% 50%, rgba(45, 27, 105, 0.5) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(232, 160, 191, 0.2) 0%, transparent 50%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 650px;
+        }
+
+        .cta-content .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        .cta-content .section-desc {
+            margin: 0 auto 3rem;
+            max-width: 500px;
+        }
+
+        .cta-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .cta-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            color: var(--ethereal-white);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .cta-input:focus {
+            border-color: var(--blush-pink);
+            box-shadow: 0 0 20px rgba(232, 160, 191, 0.15);
+        }
+
+        .cta-submit {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, var(--cosmic-violet), var(--mystic-plum));
+            color: var(--ethereal-white);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            white-space: nowrap;
+        }
+
+        .cta-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(123, 78, 160, 0.4);
+        }
+
+        .cta-note {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 1.5rem;
+            opacity: 0.7;
+        }
+
+        /* ═══════════════════════════════════════════════
+           FOOTER
+        ═══════════════════════════════════════════════ */
+        .footer {
+            padding: 4rem 3rem 2rem;
+            border-top: 1px solid var(--glass-border);
+            background: rgba(10, 10, 26, 0.8);
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .nav-logo {
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 280px;
+        }
+
+        .footer-col-title {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--ethereal-white);
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--blush-pink);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            border-color: var(--blush-pink);
+            color: var(--blush-pink);
+            background: rgba(232, 160, 191, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-bottom a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom a:hover {
+            color: var(--blush-pink);
+        }
+
+        /* ═══════════════════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════════════════ */
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+
+            .navbar.scrolled {
+                padding: 0.8rem 1.5rem;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                flex-direction: column;
+                background: rgba(10, 10, 26, 0.97);
+                backdrop-filter: blur(20px);
+                padding: 5rem 2rem 2rem;
+                gap: 1.5rem;
+                transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                border-left: 1px solid var(--glass-border);
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .about-inner {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about {
+                padding: 5rem 1.5rem;
+            }
+
+            .features {
+                padding: 5rem 1.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .characters {
+                padding: 5rem 1.5rem;
+            }
+
+            .routes {
+                padding: 5rem 1.5rem;
+            }
+
+            .route-content-inner {
+                padding-left: 2rem;
+            }
+
+            .testimonials {
+                padding: 5rem 1.5rem;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-section {
+                padding: 5rem 1.5rem;
+            }
+
+            .cta-form {
+                flex-direction: column;
+            }
+
+            .footer {
+                padding: 3rem 1.5rem 2rem;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .about-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════
+           LOADING SCREEN
+        ═══════════════════════════════════════════════ */
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: var(--midnight);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 2rem;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            letter-spacing: 6px;
+            background: linear-gradient(135deg, var(--soft-lavender), var(--blush-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .loader-bar {
+            width: 120px;
+            height: 2px;
+            background: rgba(184, 169, 232, 0.15);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loader-bar-inner {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--blush-pink), var(--soft-lavender));
+            border-radius: 2px;
+            animation: loadBar 1.5s ease-in-out forwards;
+        }
+
+        @keyframes loadBar {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        /* ═══════════════════════════════════════════════
+           SFX TOGGLE
+        ═══════════════════════════════════════════════ */
+        .sfx-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 100;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            color: var(--soft-lavender);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sfx-toggle:hover {
+            border-color: var(--soft-lavender);
+            transform: scale(1.1);
+        }
+
+        /* ═══════════════════════════════════════════════
+           MUSIC BARS ANIMATION
+        ═══════════════════════════════════════════════ */
+        .music-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 16px;
+        }
+
+        .music-bars span {
+            display: block;
+            width: 3px;
+            background: var(--soft-lavender);
+            border-radius: 1px;
+            animation: musicBar 0.8s ease-in-out infinite;
+        }
+
+        .music-bars.muted span {
+            animation: none;
+            height: 3px !important;
+        }
+
+        .music-bars span:nth-child(1) { animation-delay: 0s; height: 8px; }
+        .music-bars span:nth-child(2) { animation-delay: 0.15s; height: 14px; }
+        .music-bars span:nth-child(3) { animation-delay: 0.3s; height: 6px; }
+        .music-bars span:nth-child(4) { animation-delay: 0.45s; height: 12px; }
+
+        @keyframes musicBar {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.3); }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADING SCREEN -->
+    <div class="loader" id="loader">
+        <div class="loader-text">VESPERA</div>
+        <div class="loader-bar">
+            <div class="loader-bar-inner"></div>
+        </div>
+    </div>
+
+    <!-- CURSOR GLOW -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- PARTICLE CANVAS -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">VESPERA</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">Story</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#characters">Characters</a></li>
+            <li><a href="#routes">Routes</a></li>
+            <li><a href="#community">Community</a></li>
+            <li><a href="#join" class="nav-cta">Play Now</a></li>
+        </ul>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-ambient-orb orb-1"></div>
+        <div class="hero-ambient-orb orb-2"></div>
+        <div class="hero-ambient-orb orb-3"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Chapter IV Now Available
+            </div>
+            <h1 class="hero-title">
+                <span class="line-1">Vespera Project</span>
+                <span class="line-2">Where Every Choice Weaves a New Destiny</span>
+            </h1>
+            <p class="hero-subtitle">
+                An immersive visual novel experience where your decisions shape the narrative. 
+                Uncover forgotten memories, forge unbreakable bonds, and unravel the mysteries 
+                that lie beneath the twilight sky.
+            </p>
+            <div class="hero-buttons">
+                <a href="#join" class="btn-primary">
+                    <span>✦ Begin Your Journey</span>
+                </a>
+                <a href="#about" class="btn-secondary">
+                    <span>▶ Watch Trailer</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ABOUT / STORY -->
+    <section class="about" id="about">
+        <div class="about-inner">
+            <div class="about-visual reveal">
+                <div class="vn-preview" id="vnPreview">
+                    <div class="vn-preview-glow"></div>
+                    <div class="vn-scene">
+                        <div class="vn-scene-stars">
+                            <!-- Stars generated by JS -->
+                        </div>
+                        <div class="vn-moon"></div>
+                        <div class="vn-silhouette"></div>
+                        <div class="vn-dialogue-box">
+                            <div class="vn-char-name" id="vnCharName">Lyra</div>
+                            <div class="vn-dialogue-text" id="vnDialogue">
+                                The stars remember what we choose to forget...<span class="typing-cursor"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-tag tag-1">✦ 12 Endings</div>
+                <div class="floating-tag tag-2">♪ OST Included</div>
+            </div>
+
+            <div class="about-text reveal">
+                <div class="section-label">
+                    <span class="line"></span>
+                    The Story
+                    <span class="line"></span>
+                </div>
+                <h2 class="section-title">A Tale Woven in Starlight</h2>
+                <p class="section-desc">
+                    In the floating city of Vespera, where twilight never fully fades, you awaken 
+                    with fractured memories and a strange mark upon your hand. As you navigate 
+                    through a world caught between dream and reality, every conversation, every 
+                    choice, weaves a new thread in the tapestry of your fate.
+                </p>
+                <p class="section-desc">
+                    Will you trust the enigmatic Lyra, who seems to know more than she reveals? 
+                    Or follow the path of the stoic Orion, whose silence hides a storm? The 
+                    narrative bends to your will — but every choice carries a price.
+                </p>
+
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="12">0</div>
+                        <div class="stat-label">Endings</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="200">0</div>
+                        <div class="stat-label">K Words</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="45">0</div>
+                        <div class="stat-label">OST Tracks</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <div class="features-header reveal">
+            <div class="section-label">
+                <span class="line"></span>
+                Experience
+                <span class="line"></span>
+            </div>
+            <h2 class="section-title">Crafted for Dreamers</h2>
+            <p class="section-desc">
+                Every detail has been thoughtfully designed to immerse you 
+                in a world of beauty, emotion, and consequence.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon icon-1">🌙</div>
+                <h3 class="feature-title">Branching Narratives</h3>
+                <p class="feature-desc">
+                    Over 12 unique endings shaped by your choices. Every decision matters — 
+                    from whispered conversations to pivotal crossroads.
+                </p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon icon-2">🎨</div>
+                <h3 class="feature-title">Hand-Painted Art</h3>
+                <p class="feature-desc">
+                    Over 80 stunning CG illustrations and detailed character sprites, 
+                    each crafted to bring the world of Vespera to life.
+                </p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon icon-3">🎵</div>
+                <h3 class="feature-title">Original Soundtrack</h3>
+                <p class="feature-desc">
+                    45 ethereal tracks blending orchestral and ambient sounds, 
+                    composed to match every emotional beat of the story.
+                </p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon icon-4">✨</div>
+                <h3 class="feature-title">Dynamic Dialogue</h3>
+                <p class="feature-desc">
+                    A revolutionary dialogue system that tracks your relationships, 
+                    secrets, and hidden allegiances across the narrative.
+                </p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon icon-5">📖</div>
+                <h3 class="feature-title">Lore Codex</h3>
+                <p class="feature-desc">
+                    Unlock an ever-expanding encyclopedia of Vespera's history, 
+                    characters, and hidden lore as you explore the story.
+                </p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon icon-6">💫</div>
+                <h3 class="feature-title">Cross-Platform</h3>
+                <p class="feature-desc">
+                    Play seamlessly across PC, mobile, and tablet. 
+                    Your progress syncs automatically — your story travels with you.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- CHARACTERS -->
+    <section class="characters" id="characters">
+        <div class="characters-header reveal">
+            <div class="section-label">
+                <span class="line"></span>
+                Cast
+                <span class="line"></span>
+            </div>
+            <h2 class="section-title">Souls of Vespera</h2>
+            <p class="section-desc">
+                Each character holds a fragment of the truth. 
+                Choose wisely who you trust in the twilight.
+            </p>
+        </div>
+
+        <div class="characters-carousel" id="charCarousel">
+            <div class="character-card reveal">
+                <div class="character-image">
+                    <div class="character-image-bg char-bg-1"></div>
+                    <div class="character-avatar">
+                        <div class="avatar-placeholder">🌙</div>
+                    </div>
+                </div>
+                <div class="character-info">
+                    <h3 class="character-name">Lyra Noctis</h3>
+                    <div class="character-role">The Stargazer</div>
+                    <p class="character-quote">"The night sky holds memories older than the city itself. I can hear them — can you?"</p>
+                </div>
+            </div>
+
+            <div class="character-card reveal">
+                <div class="character-image">
+                    <div class="character-image-bg char-bg-2"></div>
+                    <div class="character-avatar">
+                        <div class="avatar-placeholder">⚔️</div>
+                    </div>
+                </div>
+                <div class="character-info">
+                    <h3 class="character-name">Orion Vale</h3>
+                    <div class="character-role">The Silent Guardian</div>
+                    <p class="character-quote">"I've made a promise I cannot break. Even if it costs me everything — even if it costs you."</p>
+                </div>
+            </div>
+
+            <div class="character-card reveal">
+                <div class="character-image">
+                    <div class="character-image-bg char-bg-3"></div>
+                    <div class="character-avatar">
+                        <div class="avatar-placeholder">🔥</div>
+                    </div>
+                </div>
+                <div class="character-info">
+                    <h3 class="character-name">Ember Ashford</h3>
+                    <div class="character-role">The Flame Keeper</div>
+                    <p class="character-quote">"Some truths burn too brightly to be spoken aloud. But they can be felt — right here."</p>
+                </div>
+            </div>
+
+            <div class="character-card reveal">
+                <div class="character-image">
+                    <div class="character-image-bg char-bg-4"></div>
+                    <div class="character-avatar">
+                        <div class="avatar-placeholder">🌿</div>
+                    </div>
+                </div>
+                <div class="character-info">
+                    <h3 class="character-name">Sage Verdantis</h3>
+                    <div class="character-role">The Memory Weaver</div>
+                    <p class="character-quote">"Every forgotten thought becomes a seed. In Vespera, even lost memories grow into something new."</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-nav">
+            <button class="carousel-btn" id="carouselPrev" aria-label="Previous character">←</button>
+            <button class="carousel-btn" id="carouselNext" aria-label="Next character">→</button>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ROUTES -->
+    <section class="routes" id="routes">
+        <div class="routes-inner">
+            <div class="routes-header reveal">
+                <div class="section-label">
+                    <span class="line"></span>
+                    Story Paths
+                    <span class="line"></span>
+                </div>
+                <h2 class="section-title">Choose Your Destiny</h2>
+                <p class="section-desc">
+                    Four interwoven routes, each revealing a different facet 
+                    of Vespera's mysteries. Your choices determine the path.
+                </p>
+            </div>
+
+            <div class="routes-accordion">
+                <div class="route-item reveal active">
+                    <div class="route-header">
+                        <div class="route-left">
+                            <span class="route-number">01</span>
+                            <div>
+                                <div class="route-title">Celestial Path</div>
+                                <div class="route-subtitle">Lyra's Route — The Language of Stars</div>
+                            </div>
+                        </div>
+                        <div class="route-toggle">+</div>
+                    </div>
+                    <div class="route-content">
+                        <div class="route-content-inner">
+                            <p class="route-desc">
+                                Uncover the ancient connection between Vespera and the celestial bodies above. 
+                                With Lyra as your guide, decipher the constellations' hidden messages and 
+                                unlock the truth about the city's eternal twilight. But beware — some stars 
+                                shine brightest just before they fall.
+                            </p>
+                            <div class="route-tags">
+                                <span class="route-tag romance">Romance</span>
+                                <span class="route-tag mystery">Mystery</span>
+                                <span class="route-tag fantasy">Fantasy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="route-item reveal">
+                    <div class="route-header">
+                        <div class="route-left">
+                            <span class="route-number">02</span>
+                            <div>
+                                <div class="route-title">Iron Oath</div>
+                                <div class="route-subtitle">Orion's Route — The Weight of Silence</div>
+                            </div>
+                        </div>
+                        <div class="route-toggle">+</div>
+                    </div>
+                    <div class="route-content">
+                        <div class="route-content-inner">
+                            <p class="route-desc">
+                                Delve into Orion's guarded past and the unbreakable oath that binds him 
+                                to Vespera's defense. As political intrigue threatens the floating city, 
+                                you must decide where loyalty truly lies — and whether some promises 
+                                are meant to be broken.
+                            </p>
+                            <div class="route-tags">
+                                <span class="route-tag drama">Drama</span>
+                                <span class="route-tag mystery">Mystery</span>
+                                <span class="route-tag romance">Romance</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="route-item reveal">
+                    <div class="route-header">
+                        <div class="route-left">
+                            <span class="route-number">03</span>
+                            <div>
+                                <div class="route-title">Ember's Requiem</div>
+                                <div class="route-subtitle">Ember's Route — What Fire Remembers</div>
+                            </div>
+                        </div>
+                        <div class="route-toggle">+</div>
+                    </div>
+                    <div class="route-content">
+                        <div class="route-content-inner">
+                            <p class="route-desc">
+                                Follow the passionate Ember as she tends to the eternal flame at Vespera's 
+                                heart. But the fire is dying, and with it, the memories of everyone in 
+                                the city. Race against time to reignite what was lost — before the 
+                                last ember fades to ash.
+                            </p>
+                            <div class="route-tags">
+                                <span class="route-tag drama">Drama</span>
+                                <span class="route-tag fantasy">Fantasy</span>
+                                <span class="route-tag romance">Romance</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="route-item reveal">
+                    <div class="route-header">
+                        <div class="route-left">
+                            <span class="route-number">04</span>
+                            <div>
+                                <div class="route-title">Verdant Echoes</div>
+                                <div class="route-subtitle">Sage's Route — The Garden of Forgotten Thoughts</div>
+                            </div>
+                        </div>
+                        <div class="route-toggle">+</div>
+                    </div>
+                    <div class="route-content">
+                        <div class="route-content-inner">
+                            <p class="route-desc">
+                                Enter Sage's hidden garden where memories take root and bloom. 
+                                As the boundary between memory and reality dissolves, you must 
+                                navigate a labyrinth of past lives and parallel timelines to 
+                                find the one truth that can save Vespera from unraveling.
+                            </p>
+                            <div class="route-tags">
+                                <span class="route-tag fantasy">Fantasy</span>
+                                <span class="route-tag mystery">Mystery</span>
+                                <span class="route-tag drama">Drama</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="community">
+        <div class="testimonials-header reveal">
+            <div class="section-label">
+                <span class="line"></span>
+                Community
+                <span class="line"></span>
+            </div>
+            <h2 class="section-title">Words from Travelers</h2>
+            <p class="section-desc">
+                Hear from those who have walked the paths of Vespera 
+                and emerged forever changed.
+            </p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+                <p class="testimonial-text">
+                    "I've played dozens of visual novels, but Vespera Project is something else entirely. 
+                    The writing is breathtaking — I found myself pausing just to absorb the beauty of 
+                    each scene. Lyra's route made me cry."
+                </p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar ta-1">🌸</div>
+                    <div>
+                        <div class="testimonial-name">Akari M.</div>
+                        <div class="testimonial-handle">@starlit_reads</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+                <p class="testimonial-text">
+                    "The soundtrack alone is worth the journey. Combined with the gorgeous art and 
+                    genuinely meaningful choices, Vespera is a masterclass in interactive storytelling. 
+                    Already replaying for the other routes."
+                </p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar ta-2">🎮</div>
+                    <div>
+                        <div class="testimonial-name">Daniel K.</div>
+                        <div class="testimonial-handle">@pixel_wanderer</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+                <p class="testimonial-text">
+                    "Every character feels like a real person with genuine depth. The branching 
+                    paths don't just change the ending — they change how you understand the 
+                    entire story. An absolute gem of a visual novel."
+                </p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar ta-3">✨</div>
+                    <div>
+                        <div class="testimonial-name">Sophie L.</div>
+                        <div class="testimonial-handle">@twilight_dreamer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- CTA / NEWSLETTER -->
+    <section class="cta-section" id="join">
+        <div class="cta-bg"></div>
+        <div class="cta-content reveal">
+            <div class="section-label">
+                <span class="line"></span>
+                Join the Journey
+                <span class="line"></span>
+            </div>
+            <h2 class="section-title">Your Story Awaits</h2>
+            <p class="section-desc">
+                Sign up for early access to new chapters, exclusive behind-the-scenes 
+                content, and a free copy of the Vespera OST.
+            </p>
+            <form class="cta-form" id="ctaForm">
+                <input type="email" class="cta-input" placeholder="Enter your email address" required aria-label="Email address">
+                <button type="submit" class="cta-submit">Subscribe ✦</button>
+            </form>
+            <p class="cta-note">No spam, ever. Unsubscribe anytime. Your data stays in Vespera.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">VESPERA</a>
+                    <p class="footer-tagline">
+                        An interactive visual novel experience where every choice 
+                        weaves a new destiny beneath the eternal twilight.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+                        <a href="#" class="social-link" aria-label="Discord">✦</a>
+                        <a href="#" class="social-link" aria-label="Instagram">◉</a>
+                        <a href="#" class="social-link" aria-label="YouTube">▶</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">Story</a></li>
+                        <li><a href="#characters">Characters</a></li>
+                        <li><a href="#routes">Routes</a></li>
+                        <li><a href="#">Gallery</a></li>
+                        <li><a href="#">Soundtrack</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Community</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Discord Server</a></li>
+                        <li><a href="#">Fan Art</a></li>
+                        <li><a href="#">Wiki</a></li>
+                        <li><a href="#">Forums</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Press Kit</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Vespera Project. All rights reserved.</span>
+                <span>
+                    <a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Cookies</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SFX TOGGLE -->
+    <button class="sfx-toggle" id="sfxToggle" aria-label="Toggle ambient sound">
+        <div class="music-bars muted" id="musicBars">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </button>
+
+    <script>
+        // ═══════════════════════════════════════════════
+        // LOADING SCREEN
+        // ═══════════════════════════════════════════════
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1800);
+        });
+
+        // ═══════════════════════════════════════════════
+        // CURSOR GLOW
+        // ═══════════════════════════════════════════════
+        const cursorGlow = document.getElementById('cursorGlow');
+        let mouseX = 0, mouseY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            cursorGlow.style.left = mouseX + 'px';
+            cursorGlow.style.top = mouseY + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // ═══════════════════════════════════════════════
+        // PARTICLE SYSTEM
+        // ═══════════════════════════════════════════════
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.pulseSpeed = Math.random() * 0.02 + 0.005;
+                this.pulseOffset = Math.random() * Math.PI * 2;
+            }
+            update(time) {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.currentOpacity = this.opacity * (0.5 + 0.5 * Math.sin(time * this.pulseSpeed + this.pulseOffset));
+
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(184, 169, 232, ${this.currentOpacity})`;
+                ctx.fill();
+            }
+        }
+
+        // Create particles
+        for (let i = 0; i < 80; i++) {
+            particles.push(new Particle());
+        }
+
+        let particleTime = 0;
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particleTime++;
+            particles.forEach(p => {
+                p.update(particleTime);
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ═══════════════════════════════════════════════
+        // NAVBAR SCROLL EFFECT
+        // ═══════════════════════════════════════════════
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ═══════════════════════════════════════════════
+        // MOBILE MENU
+        // ═══════════════════════════════════════════════
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        // Close mobile menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ═══════════════════════════════════════════════
+        // SCROLL REVEAL
+        // ═══════════════════════════════════════════════
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ═══════════════════════════════════════════════
+        // COUNTER ANIMATION
+        // ═══════════════════════════════════════════════
+        const statNumbers = document.querySelectorAll('.stat-number[data-count]');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.count);
+                    let current = 0;
+                    const increment = target / 40;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        entry.target.textContent = Math.floor(current);
+                    }, 40);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statNumbers.forEach(el => counterObserver.observe(el));
+
+        // ═══════════════════════════════════════════════
+        // VN DIALOGUE TYPING EFFECT
+        // ═══════════════════════════════════════════════
+        const dialogues = [
+            { name: 'Lyra', text: 'The stars remember what we choose to forget...' },
+            { name: 'Orion', text: 'I will stand between you and the darkness. Always.' },
+            { name: 'Ember', text: 'This flame carries the warmth of a thousand goodbyes.' },
+            { name: 'Sage', text: 'In the garden of memories, even pain blooms beautiful.' },
+        ];
+
+        let currentDialogue = 0;
+        const vnCharName = document.getElementById('vnCharName');
+        const vnDialogue = document.getElementById('vnDialogue');
+
+        function typeDialogue(index) {
+            const d = dialogues[index];
+            vnCharName.textContent = d.name;
+            vnDialogue.innerHTML = '';
+            let charIndex = 0;
+
+            function typeChar() {
+                if (charIndex < d.text.length) {
+                    vnDialogue.innerHTML = d.text.substring(0, charIndex + 1) + '<span class="typing-cursor"></span>';
+                    charIndex++;
+                    setTimeout(typeChar, 40 + Math.random() * 30);
+                } else {
+                    vnDialogue.innerHTML = d.text + '<span class="typing-cursor"></span>';
+                    setTimeout(() => {
+                        currentDialogue = (currentDialogue + 1) % dialogues.length;
+                        typeDialogue(currentDialogue);
+                    }, 4000);
+                }
+            }
+            typeChar();
+        }
+
+        // Start typing after a delay
+        setTimeout(() => typeDialogue(0), 3000);
+
+        // ═══════════════════════════════════════════════
+        // VN SCENE STARS
+        // ═══════════════════════════════════════════════
+        const vnSceneStars = document.querySelector('.vn-scene-stars');
+        for (let i = 0; i < 30; i++) {
+            const star = document.createElement('div');
+            star.className = 'vn-star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 70 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.width = (Math.random() * 2 + 1) + 'px';
+            star.style.height = star.style.width;
+            vnSceneStars.appendChild(star);
+        }
+
+        // ═══════════════════════════════════════════════
+        // CHARACTER CAROUSEL
+        // ═══════════════════════════════════════════════
+        const carousel = document.getElementById('charCarousel');
+        const prevBtn = document.getElementById('carouselPrev');
+        const nextBtn = document.getElementById('carouselNext');
+
+        prevBtn.addEventListener('click', () => {
+            carousel.scrollBy({ left: -300, behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', () => {
+            carousel.scrollBy({ left: 300, behavior: 'smooth' });
+        });
+
+        // ═══════════════════════════════════════════════
+        // ROUTES ACCORDION
+        // ═══════════════════════════════════════════════
+        const routeItems = document.querySelectorAll('.route-item');
+        routeItems.forEach(item => {
+            const header = item.querySelector('.route-header');
+            header.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                routeItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // ═══════════════════════════════════════════════
+        // NEWSLETTER FORM
+        // ═══════════════════════════════════════════════
+        const ctaForm = document.getElementById('ctaForm');
+        ctaForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = ctaForm.querySelector('.cta-input');
+            const btn = ctaForm.querySelector('.cta-submit');
+            btn.textContent = '✓ Welcome to Vespera';
+            btn.style.background = 'linear-gradient(135deg, #2d6940, #3fa060)';
+            input.value = '';
+            setTimeout(() => {
+                btn.textContent = 'Subscribe ✦';
+                btn.style.background = '';
+            }, 3000);
+        });
+
+        // ═══════════════════════════════════════════════
+        // SFX TOGGLE
+        // ═══════════════════════════════════════════════
+        const sfxToggle = document.getElementById('sfxToggle');
+        const musicBars = document.getElementById('musicBars');
+        let isMuted = true;
+
+        sfxToggle.addEventListener('click', () => {
+            isMuted = !isMuted;
+            musicBars.classList.toggle('muted', isMuted);
+        });
+
+        // ═══════════════════════════════════════════════
+        // PARALLAX ON SCROLL
+        // ═══════════════════════════════════════════════
+        const orbs = document.querySelectorAll('.hero-ambient-orb');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            orbs.forEach((orb, i) => {
+                const speed = 0.1 + (i * 0.05);
+                orb.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // ═══════════════════════════════════════════════
+        // SMOOTH SCROLL
+        // ═══════════════════════════════════════════════
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ═══════════════════════════════════════════════
+        // TILT EFFECT ON CARDS
+        // ═══════════════════════════════════════════════
+        const tiltCards = document.querySelectorAll('.character-card, .feature-card');
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / centerY * -3;
+                const rotateY = (x - centerX) / centerX * 3;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+    </script>
+</body>
+</html>
